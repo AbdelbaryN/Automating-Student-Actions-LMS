@@ -2,15 +2,19 @@ const { test, expect } = require('@playwright/test');
 const Auth = require('../pages/Auth');
 const TestDataHelper = require('../utils/testDataHelper');
 
-test.describe('Sign Up Tests', () => {
+test.describe('Auth Tests', () => {
     let auth;
 
     test.beforeEach(async ({ page }) => {
         auth = new Auth(page);
-        await auth.open();
+        
     });
 
     test('User can sign up successfully with valid data', async ({ page }) => {
+        
+        // Navigate to sign-up page
+        await auth.openSignUp();
+        
         // Prepare test data
         const userData = {
             firstName: TestDataHelper.getRandomFirstName(),
@@ -33,7 +37,20 @@ test.describe('Sign Up Tests', () => {
         //expect(await signUpPage.isLearningBoardVisible()).toBeTruthy();
         await expect(page.getByRole('link', { name: 'لوحتي التعليمية' })).toBeVisible();
     });
-/*
+
+    test('User can sign in successfully with valid credentials', async ({ page }) => {
+        // Navigate to sign-in page
+        await auth.openSignIn();
+        
+        //sign in data
+        const email = 'last@teml.net';
+        const password = 'test1234';
+        await auth.signInCombined(email, password);
+        // Verify successful sign-in
+        //expect(await auth.isMyProgressBoardVisible()).toBeTruthy();
+        await expect(page.getByRole('link', { name: 'لوحة التقدم' })).toBeVisible();
+    });
+/*  
     test('User can sign up - step by step', async ({ page }) => {
         // Or fill form step by step for better control
         await signUpPage.fillFirstName('احمد');

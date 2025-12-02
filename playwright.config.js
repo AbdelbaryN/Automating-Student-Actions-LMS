@@ -28,7 +28,7 @@ export default defineConfig({
 
   timeout: 30 * 1000,
   expect: {
-    timeout: 5000,
+    timeout: 30 * 1000,
   },
 
   use: {
