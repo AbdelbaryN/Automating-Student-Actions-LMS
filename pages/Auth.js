@@ -3,8 +3,12 @@ class Auth extends BasePage {
     constructor(page) {
         super(page);
 
-        // Page endpoint
-        this.endpoint = '/auth/sign-up';
+        // Page endpoints
+        this.signUpEndpoint = '/auth/sign-up';
+        this.signInEndpoint = '/auth/sign-in';
+
+
+        //sign-up locators
 
         // Section 1: Basic Information (بيانات أساسية)
         this.firstNameInput = 'textbox[name="الاسم الأول*(باللغة العربية)"]';
@@ -43,12 +47,32 @@ class Auth extends BasePage {
 
         // Success indicators
         this.learningBoardLink = 'link[name="لوحتي التعليمية"]';
+
+
+        /* *********************************************************************** */
+
+        //sign-in locators
+        this.signInEmailInput = page.getByRole('textbox', { name: 'البريد الإلكتروني' });
+        this.signInPasswordInput = page.getByRole('textbox', { name: 'كلمة المرور' });
+        this.signInButton = page.getByRole('button', { name: 'تسجيل الدخول' });
+
+        // Success indicators
+        this.progressBoard = page.getByRole('link', { name: 'لوحة التقدم' });
     }
 
     // Navigate to sign-up page
-    async open() {
-        await this.goto(this.endpoint);
+    async openSignUp() {
+        await this.goto(this.signUpEndpoint);
     }
+
+    // Navigate to sign-in page
+    async openSignIn() {
+        await this.goto(this.signInEndpoint);
+    }
+
+
+    /* *********************************************************************** */
+
 
     // Fill first name (الاسم الأول)
     async fillFirstName(firstName) {
@@ -141,12 +165,62 @@ class Auth extends BasePage {
         await this.clickCreateAccount();
         await this.confirmEmail();
     }
+        
+    /* *********************************************************************** */
+
+
+
+    //fill sign-in email
+    async fillSignInEmail(email) {
+        /*
+        await this.page.getByRole('textbox', { name: 'البريد الإلكتروني*' }).click();
+        await this.page.getByRole('textbox', { name: 'البريد الإلكتروني*' }).fill(email);*/
+        await this.signInEmailInput.click();
+        await this.signInEmailInput.fill(email);
+    }
+
+    //fill sign-in password
+    async fillSignInPassword(password) {
+        /*
+        await this.page.getByRole('textbox', { name: 'كلمة المرور*' }).click();
+        await this.page.getByRole('textbox', { name: 'كلمة المرور*' }).fill(password);*/
+        await this.signInPasswordInput.click();
+        await this.signInPasswordInput.fill(password);
+    }
+
+    //click sign-in button
+    async clickSignInButton() {
+        //await this.page.getByRole('button', { name: 'دخول' }).click();
+        await this.signInButton.click();
+    }
+
+    //Sign-in
+    async signIn(email, password) {
+        await this.page.getByRole('textbox', { name: 'البريد الإلكتروني*', exact: true }).click();
+        await this.page.getByRole('textbox', { name: 'البريد الإلكتروني*', exact: true }).fill(email);
+        await this.page.getByRole('textbox', { name: 'كلمة المرور*', exact: true }).click();
+        await this.page.getByRole('textbox', { name: 'كلمة المرور*', exact: true }).fill(password);
+        await this.page.getByRole('button', { name: 'دخول' }).click();
+    }
+
+    //sign in in - all in one method
+    async signInCombined(email, password) {
+        await this.fillSignInEmail(email);
+        await this.fillSignInPassword(password);
+        await this.clickSignInButton();
+    }
 
     // Verification methods
     async isLearningBoardVisible() {
         await this.waitForElement(this.learningBoardLink, 30000); // Wait for the learning board link to be visible for 30 seconds
 
         return await this.page.getByRole('link', { name: 'لوحتي التعليمية' }).isVisible();
+    }
+
+    async isMyProgressBoardVisible() {
+        //await this.waitForElement(this.progressBoard, 30000); // Wait for the learning board link to be visible for 30 seconds
+
+        return await this.progressBoard.isVisible();
     }
 
     async isOnSignUpPage() {
