@@ -1,5 +1,5 @@
 const BasePage = require('./BasePage.js');
-class SignUpPage extends BasePage {
+class Auth extends BasePage {
     constructor(page) {
         super(page);
 
@@ -154,4 +154,4 @@ class SignUpPage extends BasePage {
     }
 }
 
-module.exports = SignUpPage;
+module.exports = Auth;

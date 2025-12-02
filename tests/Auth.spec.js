@@ -1,13 +1,13 @@
 const { test, expect } = require('@playwright/test');
-const SignUpPage = require('../pages/SignUpPage');
+const Auth = require('../pages/Auth');
 const TestDataHelper = require('../utils/testDataHelper');
 
 test.describe('Sign Up Tests', () => {
-    let signUpPage;
+    let auth;
 
     test.beforeEach(async ({ page }) => {
-        signUpPage = new SignUpPage(page);
-        await signUpPage.open();
+        auth = new Auth(page);
+        await auth.open();
     });
 
     test('User can sign up successfully with valid data', async ({ page }) => {
@@ -26,7 +26,7 @@ test.describe('Sign Up Tests', () => {
         };
 
         // Execute sign-up using single method
-        await signUpPage.signUp(userData);
+        await auth.signUp(userData);
 
         // Navigate to learning board and verify
         //await page.goto('https://staging.lms.masarat.io/learning-board-overview');
